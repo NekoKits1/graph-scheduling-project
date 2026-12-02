@@ -1,6 +1,6 @@
 # Hand-calculated results — Lea
 
-## table_05_two_bounds.txt
+## lea_two_bounds.txt
 
 Five tasks give seven vertices and eight edges. The edges below specify the
 value matrix as (row, column, weight). All other cells are `None`.
@@ -38,7 +38,7 @@ L(0) = min(2, 0) = 0.
 
 The critical path is 0 → 4 → 2 → 5 → 6. Its length is 9.
 
-## table_06_zero_duration.txt
+## lea_zero_duration.txt
 
 Six tasks give eight vertices and nine edges. All unlisted matrix cells
 are `None`. Edge 3 → 4 has weight 0 because task 3 takes zero time.

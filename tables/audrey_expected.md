@@ -1,6 +1,6 @@
 # Hand-calculated results — Audrey
 
-## table_03_cycle_middle.txt
+## audrey_cycle_middle.txt
 
 ```
 1 1
@@ -45,7 +45,7 @@ Tasks 2 and 3 wait for each other: cycle 2 → 3 → 2.
 
 Final verdict: **not a scheduling graph** (failed: no cycle). No ranks, calendars or critical path.
 
-## table_04_two_chains.txt
+## audrey_two_chains.txt
 
 ```
 1 2

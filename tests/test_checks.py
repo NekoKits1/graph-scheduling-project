@@ -68,7 +68,7 @@ class TestIsSchedulingGraph(unittest.TestCase):
         self.assertTrue(quiet(is_scheduling_graph, matrix_of("tables/audrey_two_chains.txt")))
 
     def test_cycles_are_refused(self):
-        for name in ("table_02_cycle", "table_03_cycle_middle", "table_T01_teacher", "table_T12_teacher"):
+        for name in ("table_02_cycle", "audrey_cycle_middle", "table_T01_teacher", "table_T12_teacher"):
             self.assertFalse(quiet(is_scheduling_graph, matrix_of(f"tables/{name}.txt")), name)
 
     def test_all_cycle_table_fails_entry_and_exit(self):

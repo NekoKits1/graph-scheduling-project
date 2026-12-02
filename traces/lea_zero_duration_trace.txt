@@ -1,0 +1,104 @@
+
+==================================================
+Table: tables\lea_zero_duration.txt
+==================================================
+Task    Duration    Predecessors
+-----------------------------------
+1       5           —
+2       2           —
+3       0           2
+4       1           3
+5       3           1, 4
+6       2           1
+Number of vertices: 8
+Number of edges: 9
+0 -> 1 = 0
+0 -> 2 = 0
+1 -> 5 = 5
+1 -> 6 = 5
+2 -> 3 = 2
+3 -> 4 = 0
+4 -> 5 = 1
+5 -> 7 = 3
+6 -> 7 = 2
+Value matrix:
+  0 1 2 3 4 5 6 7
+0 * 0 0 * * * * *
+1 * * * * * 5 5 *
+2 * * * 2 * * * *
+3 * * * * 0 * * *
+4 * * * * * 1 * *
+5 * * * * * * * 3
+6 * * * * * * * 2
+7 * * * * * * * *
+
+* Checking the scheduling-graph properties
+There is one entry point, 0
+There is one exit point, 7
+* Detecting a cycle
+* Method of eliminating entry points
+Entry points: 0
+Eliminating entry points
+Remaining vertices: 1 2 3 4 5 6 7
+Entry points: 1 2
+Eliminating entry points
+Remaining vertices: 3 4 5 6 7
+Entry points: 3 6
+Eliminating entry points
+Remaining vertices: 4 5 7
+Entry points: 4
+Eliminating entry points
+Remaining vertices: 5 7
+Entry points: 5
+Eliminating entry points
+Remaining vertices: 7
+Entry points: 7
+Eliminating entry points
+Remaining vertices: None
+-> There is no cycle
+Same weight on outgoing edges: OK
+Edges leaving 0 weigh 0: OK
+No negative edge: OK
+-> This is a scheduling graph
+
+* Ranks
+Rank(0) = 0
+Rank(1) = 1
+Rank(2) = 1
+Rank(3) = 2
+Rank(6) = 2
+Rank(4) = 3
+Rank(5) = 4
+Rank(7) = 5
+
+* Earliest dates
+E(0) = 0
+E(1) = 0
+E(2) = 0
+E(3) = 2
+E(6) = 5
+E(4) = 2
+E(5) = 5
+E(7) = 8
+
+* Latest dates
+L(7) = E(7) = 8
+L(5) = 5
+L(4) = 4
+L(3) = 4
+L(6) = 6
+L(1) = 0
+L(2) = 2
+L(0) = 0
+
+* Total floats
+Float(0) = 0 - 0 = 0
+Float(1) = 0 - 0 = 0
+Float(2) = 2 - 0 = 2
+Float(3) = 4 - 2 = 2
+Float(4) = 4 - 2 = 2
+Float(5) = 5 - 5 = 0
+Float(6) = 6 - 5 = 1
+Float(7) = 8 - 8 = 0
+
+[Step 6 (critical.py) is not written yet: stopping here for this table.]

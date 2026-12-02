@@ -48,7 +48,7 @@ class TestEliminateEntryPoints(unittest.TestCase):
 
     def test_cycle_in_the_middle(self):
         """Tasks 2 and 3 wait for each other: stuck after round 1."""
-        rounds, remaining = eliminate_entry_points(matrix_of("tables/table_03_cycle_middle.txt"), False)
+        rounds, remaining = eliminate_entry_points(matrix_of("tables/audrey_cycle_middle.txt"), False)
         self.assertEqual(rounds, [[0], [1]])
         self.assertEqual(remaining, [2, 3, 4, 5])
 
@@ -65,7 +65,7 @@ class TestIsSchedulingGraph(unittest.TestCase):
         self.assertTrue(quiet(is_scheduling_graph, EXAMPLE))
 
     def test_two_chains_is_valid(self):
-        self.assertTrue(quiet(is_scheduling_graph, matrix_of("tables/table_04_two_chains.txt")))
+        self.assertTrue(quiet(is_scheduling_graph, matrix_of("tables/audrey_two_chains.txt")))
 
     def test_cycles_are_refused(self):
         for name in ("table_02_cycle", "table_03_cycle_middle", "table_T01_teacher", "table_T12_teacher"):

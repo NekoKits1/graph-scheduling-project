@@ -42,7 +42,7 @@ class TestCalendarCalc(unittest.TestCase):
     def test_multiple_predecessors_and_successors(self):
         """Use rank order and select the tightest constraint in each pass."""
         self.assert_calendar(
-            "table_05_two_bounds.txt",
+            "lea_two_bounds.txt",
             [0, 1, 2, 2, 1, 3, 4],
             [0, 0, 4, 2, 0, 7, 9],
             [0, 2, 4, 6, 0, 7, 9],
@@ -52,7 +52,7 @@ class TestCalendarCalc(unittest.TestCase):
     def test_zero_duration_and_lower_rank_predecessor(self):
         """Keep zero-weight edges and consider predecessors from every rank."""
         self.assert_calendar(
-            "table_06_zero_duration.txt",
+            "lea_zero_duration.txt",
             [0, 1, 1, 2, 3, 4, 2, 5],
             [0, 0, 0, 2, 2, 5, 5, 8],
             [0, 0, 2, 4, 4, 5, 6, 8],
@@ -61,7 +61,7 @@ class TestCalendarCalc(unittest.TestCase):
 
     def test_cycle_has_no_ranks(self):
         """Return None without printing partial ranks when elimination gets stuck."""
-        tasks, n = read_table(TABLES_DIR / "table_03_cycle_middle.txt")
+        tasks, n = read_table(TABLES_DIR / "audrey_cycle_middle.txt")
         matrix = build_matrix(build_edges(tasks, n), n)
 
         with redirect_stdout(StringIO()) as output:

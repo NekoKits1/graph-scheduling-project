@@ -42,5 +42,7 @@ Ranks, dates and critical paths: to be solved by hand and added here as we go.
 | `kirolos_large.txt` | Kirolos | 12 tasks (two-digit vertices, aligned matrix), two parallel branches | Valid; length 12, **two** critical paths |
 | `kirolos_negative.txt` | Kirolos | A task with a negative duration (task 2 lasts −2) | Not a scheduling graph: "no negative edge" fails; no ranks |
 | `kirolos_unknown_predecessor.txt` | Kirolos | Task 2 waits for task 9, which is not in the table (issue #15) | Refused right after reading: "Task 2 has predecessor 9, which is not in the table"; no crash, back to the menu |
+| `mayer_zero_float_trap.txt` | Mayer | All vertices have float 0, yet edge `1 -> 4` is not tight | Valid; length 7, critical paths 0 → 1 → 3 → 5 and 0 → 2 → 4 → 5 (not 0 → 1 → 4 → 5) |
+| `mayer_multiple_critical.txt` | Mayer | Two consecutive diamonds plus one non-critical shortcut task | Valid; length 10, **four** critical paths |
 
-**Full hand-calculated results** (edges, matrix, elimination rounds, E / L / floats, critical paths): `kirolos_expected.md` for Kirolos's tables, `audrey_expected.md` for Audrey's tables. Each member adds their own `firstname_expected.md` for their two tables.
+**Full hand-calculated results** (edges, matrix, elimination rounds, E / L / floats, critical paths): `kirolos_expected.md` for Kirolos's tables, `audrey_expected.md` for Audrey's tables, `lea_expected.md` for Lea's tables, `mayer_expected.md` for Mayer's tables. Each member adds their own `firstname_expected.md` for their two tables.

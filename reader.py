@@ -10,14 +10,14 @@ def read_table(path):
     tasks = {}
     with open(path, "r") as f:
         for line in f:
-            line = line.strip()
+            line = line.strip() #remove the spaces before, and after the numbers in each files
             if not line:
                 continue
-            parts = line.split()
-            task_number = int(parts[0])
-            duration = int(parts[1])
-            preds = [int(p) for p in parts[2:]]
-            tasks[task_number] = {"duration": duration, "preds": preds}
+            parts = line.split() #cut each lines into pieces(a list of text)
+            task_number = int(parts[0]) # make the text into numbers, to create the task
+            duration = int(parts[1]) # the duration
+            preds = [int(p) for p in parts[2:]] #the predecessors
+            tasks[task_number] = {"duration": duration, "preds": preds} #store the task in a dictionnary
     n = len(tasks)
     return tasks, n
 
@@ -31,3 +31,4 @@ def display_constraint_table(tasks):
         preds = tasks[task]["preds"]
         preds_str = ", ".join(str(p) for p in preds) if preds else "—"
         print(f"{task:<8}{duration:<12}{preds_str}")
+    print("\n")

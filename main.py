@@ -59,6 +59,26 @@ def load(module_name, *names):
     return functions
 
 
+def title(text, explanation):
+    """Print a step title and one short line explaining it."""
+    print(f"\n↪ ▶ {text} ◀")
+    print("\n")
+    print(f"~Little Description: {explanation}\n")
+
+
+def pause(message, choices="Enter = continue, m = menu"):
+    """Wait between steps in the menu; return True if the user typed m (back to the menu)."""
+    if "--all" in sys.argv:
+        return False
+    sys.__stdout__.write(f"\n{message} [{choices}] ")  # on screen only, not in traces/
+    sys.__stdout__.flush()
+    try:
+        answer = input().strip().lower()
+    except (EOFError, KeyboardInterrupt):
+        return False
+    return answer == "m"
+
+
 def not_ready(step):
     """Say which step is not written yet; the table stops there."""
     print(f"\n[{step} is not written yet: stopping here for this table.]")
@@ -76,53 +96,74 @@ def run_one_table(path):
     except (OSError, ValueError, IndexError) as error:
         print(f"Cannot read this table: {error}")
         return
+    title(f"Step 1 - Constraint table ({n} tasks)",
+          "Each task, its duration and the tasks it must wait for.")
     display_constraint_table(tasks)
+    if pause("STEP 1 COMPLETED!"):
+        return "menu"
 
     # Step 2 — Graph with 0 and n+1, edge list, value matrix
     graph = load("graph", "build_edges", "display_edges", "build_matrix", "display_matrix")
     if graph is None:
         return not_ready("Step 2 (graph.py)")
-
     build_edges, display_edges, build_matrix, display_matrix = graph
-
+    title("Step 2 - Graph and value matrix",
+          f"Vertex 0 = start (α), vertex {n + 1} = end (ω). Edge A -> B = duration of A.")
     try:
         edges = build_edges(tasks, n)
     except ValueError as error:
         print(f"Invalid constraint table: {error}")
         return
-
     display_edges(edges, n)
+    print()
     matrix = build_matrix(edges, n)
     display_matrix(matrix)
-
+    if pause("STEP 2 COMPLETED!"):
+        return "menu"
 
     # Step 3 — Scheduling-graph properties
     checks = load("checks", "is_scheduling_graph")
     if checks is None:
         return not_ready("Step 3 (checks.py)")
     (is_scheduling_graph,) = checks
+    title("Step 3 - Is it a scheduling graph?",
+          "6 rules: one entry, one exit, no cycle, and 3 rules on the weights.")
     if not is_scheduling_graph(matrix):
-        print("\nThis is not a valid scheduling graph: no ranks or calendars for this table.")
+        print("  ↪ No ranks or calendars for this table.")
         return
+    if pause("STEP 3 COMPLETED!"):
+        return "menu"
 
-    # Steps 4 and 5 — Ranks, earliest and latest dates, floats
+    # Step 4 — Ranks
     calendar = load("calendar_calc", "compute_ranks", "earliest_dates", "latest_dates", "compute_floats")
     if calendar is None:
         return not_ready("Steps 4-5 (calendar_calc.py)")
     compute_ranks, earliest_dates, latest_dates, compute_floats = calendar
+    title("Step 4 - Ranks",
+          "Rank = the round in which a vertex was removed in step 3.")
     ranks = compute_ranks(matrix)
     if ranks is None:
         print("\nCycle detected: ranks cannot be computed.")
         return
+    if pause("STEP 4 COMPLETED!"):
+        return "menu"
+
+    # Step 5 — Earliest dates, latest dates, floats
+    title("Step 5 - Earliest dates, latest dates and floats",
+          "E = earliest start, L = latest start, float = L - E.")
     earliest = earliest_dates(matrix, ranks)
     latest = latest_dates(matrix, ranks, earliest)
     floats = compute_floats(earliest, latest)
+    if pause("STEP 5 COMPLETED!"):
+        return "menu"
 
     # Step 6 — Results table and critical path(s)
     critical = load("critical", "critical_paths", "display_results")
     if critical is None:
         return not_ready("Step 6 (critical.py)")
     critical_paths, display_results = critical
+    title("Step 6 - Results table and critical path(s)",
+          "Critical path = the tasks with float 0: a delay on them delays the whole project.")
     display_results(tasks, ranks, earliest, latest, floats)
     critical_paths(matrix, earliest, floats)
 
@@ -132,7 +173,7 @@ def run_and_record(path):
     trace = load("trace", "recording")
     context = trace[0](path) if trace else contextlib.nullcontext()
     with context:
-        run_one_table(path)
+        return run_one_table(path)
 
 
 def main():
@@ -152,11 +193,14 @@ def main():
         if path is None:
             print("Goodbye!")
             break
+        result = None
         try:
-            run_and_record(path)
+            result = run_and_record(path)
         except Exception:
             print("\nUnexpected error on this table (details below). Back to the menu.")
             traceback.print_exc()
+        if result != "menu":
+            pause("FINISHED!", "Enter = back to the menu")
 
 
 if __name__ == "__main__":

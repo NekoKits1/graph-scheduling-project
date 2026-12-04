@@ -103,7 +103,7 @@ class TestDisplayResults(unittest.TestCase):
             display_results(tasks, ranks, earliest, latest, floats)
 
         lines = [line for line in output.getvalue().splitlines() if line]
-        self.assertEqual(lines[0], "* Results table")
+        self.assertEqual(lines[0], "▶ Results table")
         table_lines = lines[1:]
         self.assertEqual(len(table_lines), 9)
         self.assertEqual(len(set(map(len, table_lines))), 1)

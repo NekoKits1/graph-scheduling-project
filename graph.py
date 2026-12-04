@@ -1,12 +1,11 @@
-
 # Kirolos - Issue #3: edges, value matrix and weight checks.
 # Issue #15: handle unknown predecessors.
 
 
 def build_edges(tasks, n):
     """Build weighted edges including the fictitious start and end."""
-    edges = set()
-    used_as_pred = set()
+    edges = set()  # empty set for the edges
+    used_as_pred = set()  # tasks that someone is waiting for
 
     for task, info in tasks.items():
         if not info['preds']:
@@ -62,11 +61,12 @@ def display_matrix(matrix):
             if w is not None
         ]
     )
+    cell_width = width + 2
 
     print('Value matrix:')
     print(
         ' ' * width + ' '
-        + ' '.join(f'{v:>{width}}' for v in range(size))
+        + ''.join(f'{v:>{cell_width}}' for v in range(size))
     )
 
     for v, row in enumerate(matrix):
@@ -74,7 +74,7 @@ def display_matrix(matrix):
 
         print(
             f'{v:>{width}} '
-            + ' '.join(f'{cell:>{width}}' for cell in cells)
+            + ''.join(f'{cell:>{cell_width}}' for cell in cells)
         )
 
 
@@ -113,8 +113,8 @@ def check_weights(matrix):
         if w is not None
     )
 
-    print(f'Same weight on outgoing edges: {"OK" if same else "FAIL"}')
-    print(f'Edges leaving 0 weigh 0: {"OK" if start_zero else "FAIL"}')
-    print(f'No negative edge: {"OK" if nonnegative else "FAIL"}')
+    print(f'Same weight on outgoing edges: {"OK" if same else "FAIL"}')  # all edges leaving a vertex have the same weight
+    print(f'Edges leaving 0 weigh 0: {"OK" if start_zero else "FAIL"}')  # edges leaving the start weigh 0
+    print(f'No negative edge: {"OK" if nonnegative else "FAIL"}')  # no edge has a negative weight
 
     return same and start_zero and nonnegative

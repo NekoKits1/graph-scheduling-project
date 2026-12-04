@@ -27,7 +27,7 @@ def _collect_critical_paths(matrix, earliest, floats, vertex, end, path, paths):
 
 def critical_paths(matrix, earliest, floats):
     """Return and print all critical paths from start (0) to end (n + 1)."""
-    print("\n* Critical path(s)")
+    print("\n▶ Critical path(s)\n")
     if not matrix:
         print("No critical path found.")
         return []
@@ -71,7 +71,7 @@ def display_results(tasks, ranks, earliest, latest, floats):
         for col in range(len(headers))
     ]
 
-    print("\n* Results table")
+    print("\n▶ Results table\n")
     header_line = "  ".join(f"{headers[col]:>{widths[col]}}" for col in range(len(headers)))
     print(header_line)
     print("-" * len(header_line))
